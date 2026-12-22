@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1a1411">
+<title>We’re Just Wingin’ It · Pic-A-Lilli Inn Staff Hub</title>
+</head>
+<body style="margin:0;background:#fcf5e9">
+<div id="hubLoading" style="font:600 16px/1.5 system-ui,-apple-system,sans-serif;padding:80px 20px;text-align:center;color:#6b5d52">Loading the Staff Hub…</div>
+<script>
+/*
+  Staff Hub on GitHub Pages.
+  This page is only a loader. The real site still lives in Google Drive and is served by the
+  Apps Script web app, so updating the Drive site file updates this page too. Nothing here
+  needs to change unless the Apps Script web app address changes.
+*/
+(function(){
+  var API = 'https://script.google.com/macros/s/AKfycbwS6JLhVNv0G06U3pIuKy9EHrkZeO8H0ue0ptiGPPKU5SI5lwdyH1xn8Ia6denP3bdW/exec';
+
+  /* Full-bleed look: the hub was styled with inset rounded panels so it blends into the Google
+     Sites embed frame. Here there is no frame, so colored sections run edge to edge. */
+  var FULL_BLEED = '<style id="ghFullBleed">' +
+    'html,body{background:#fcf5e9}' +
+    '.bar{margin:0!important;border-radius:0!important;top:0!important;box-shadow:none!important;border-bottom:1px solid #2c231e!important}' +
+    '.h-hero,.pg-hero,.hero,.hsec.forest,.hsec.sand,.band,.foot{margin:0!important;border-radius:0!important}' +
+    '</style>';
+
+  function fail(){
+    document.getElementById('hubLoading').innerHTML =
+      'The Staff Hub could not load. Check your connection and <a href="" style="color:#c42d0c">reload the page</a>.';
+  }
+
+  fetch(API + '?raw=1', { credentials: 'omit' })
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function(html){
+      var boot = '<script>window.HUB_API=' + JSON.stringify(API) + ';window.HUB_HOST="pages";<\/script>';
+      html = html.replace(/<head[^>]*>/i, function(m){ return m + boot; });
+      html = html.replace(/<\/head>/i, function(m){ return FULL_BLEED + m; });
+      document.open(); document.write(html); document.close();
+    })
+    .catch(fail);
+})();
+</script>
+<noscript><p style="padding:40px 20px;text-align:center;font-family:sans-serif">The Staff Hub needs JavaScript turned on.</p></noscript>
+</body>
+</html>
